@@ -443,8 +443,4 @@ For every reported result, preserve:
 - Drought classification thresholds.
 - Analysis outputs and execution reports.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, development practices, and testing procedures.
 
----
-
-**Developed as an independent research project investigating the potential of satellite-derived environmental indicators for earlier agricultural drought detection in Rwanda.**
