@@ -6,24 +6,28 @@ Thank you for your interest in contributing to the ADEWI-Rwanda research project
 
 ```text
 adewi-rwanda/
-├── src/adewi/          # Core Python package (indices, anomalies, lead time, etc.)
-├── app/                # Interactive Streamlit Explorer (streamlit_app.py)
+├── src/adewi/          # Core Python package (indices, anomalies, ML, forecasting, etc.)
+├── app/                # Streamlit Explorer (streamlit_app.py) & FastAPI REST API (api.py)
 ├── config/             # Configuration file (config.yaml)
 ├── data/
 │   ├── raw/            # Raw time series & placeholder crop data
 │   └── processed/      # Standardized indices & processed time series
+├── docs/               # System architecture guide (architecture.md)
 ├── notebooks/          # Step-by-step exploratory Jupyter notebooks (01–05)
-├── paper/              # Academic manuscript template (manuscript_template.md)
+├── paper/              # Academic manuscript & BibTeX references
 ├── results/
 │   ├── figures/        # Publication-ready charts & maps (300 DPI PNG)
 │   ├── tables/         # Summary CSVs & multi-sheet Excel workbooks
 │   └── run_report.json # Machine-readable execution report
-├── scripts/            # Standalone analysis & GEE export scripts
+├── scripts/            # Standalone analysis, CHIRPS & GEE export scripts
 │   ├── sensitivity_analysis.py    # Multi-scenario weight sensitivity analysis
+│   ├── fetch_chirps.py            # CHIRPS precipitation pentad downloader
 │   ├── gee_export_timeseries.py   # Python Earth Engine export script
 │   ├── gee_export_code_editor.js  # JavaScript Earth Engine Code Editor script
 │   └── deafrica_sandbox_extract.py# Digital Earth Africa extraction template
-└── tests/              # Pytest unit & integration test suite
+├── tests/              # Pytest unit & integration test suite
+├── Dockerfile          # Multi-stage container build
+└── docker-compose.yml  # Unified dashboard & API orchestration
 ```
 
 ## Setting up a development environment
@@ -72,6 +76,7 @@ All tests in `tests/` must pass before submitting changes. Tests rely solely on 
   ```powershell
   python scripts/sensitivity_analysis.py
   ```
+- `scripts/fetch_chirps.py`: Download CHIRPS precipitation pentad data for Rwanda.
 - `scripts/gee_export_code_editor.js`: Copy and paste into the [Google Earth Engine Code Editor](https://code.earthengine.google.com/) to export real observational data for Eastern and Southern Rwanda.
 - `scripts/gee_export_timeseries.py`: Python Earth Engine automated export script.
 
