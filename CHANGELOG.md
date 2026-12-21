@@ -8,21 +8,10 @@ Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 
 ## [Unreleased]
 
-### Added
-- **Interactive Geospatial Map** in Streamlit App (Tab 3): interactive district-level coordinate visualization displaying study districts and drought severity.
-- **Functional District Explorer** in Streamlit App: provides district location details, coordinates, and province context.
-- **Export & Download buttons** in Streamlit: one-click CSV downloads for filtered time-series data, detected drought events, and custom sensitivity scenarios.
-- **Side-by-side sensitivity comparison chart**: interactive Plotly visualization contrasting baseline vs custom weight scenarios.
-- **Data caching (`@st.cache_data`)**: optimized Streamlit app performance by caching pipeline data loading.
-- **Console script entry point**: `adewi` command defined in `pyproject.toml` pointing to `adewi.run_pipeline:main`.
-- **Optional dependency groups**: added `geo` and `dev` dependencies in `pyproject.toml`.
-- **Enhanced configuration loading & validation**: relative path resolution for validation files (`crop_stats_file`), configuration validation, and LRU caching in `config.py`.
-- **Comprehensive NumPy-style docstrings**: complete documentation across `config.py`, `anomalies.py`, `preprocessing.py`, `regions.py`, `synthetic_data.py`, and `run_pipeline.py`.
-- **Quick Start section in README.md** with simple setup, running, and exploration commands.
-
 ### Changed
-- Bumped project version to `0.2.0` across `pyproject.toml` and `src/adewi/__init__.py`.
-- Cleaned and consolidated CHANGELOG sections.
+- Updated `README.md` to reflect `v0.3.0` capabilities, CLI subcommands (`run`, `eval`, `forecast`, `serve`, `info`), FastAPI REST endpoints, Docker Compose deployment, and `docs/architecture.md` reference.
+- Updated `CONTRIBUTING.md` repository layout and script documentation to include `app/api.py`, `docs/`, `scripts/fetch_chirps.py`, `Dockerfile`, and `docker-compose.yml`.
+- Removed stale pre-`0.2.0` entries from `[Unreleased]`.
 
 ---
 
