@@ -19,6 +19,8 @@
 - [Running the Analysis](#running-the-analysis)
 - [Interactive Dashboard](#interactive-dashboard)
 - [Expected Outputs](#expected-outputs)
+- [REST API & Docker Deployment](#rest-api--docker-deployment)
+- [System Architecture](#system-architecture)
 - [Configuration Reference](#configuration-reference)
 - [Obtaining Observational Data](#obtaining-observational-data)
 - [Jupyter Notebooks](#jupyter-notebooks)
@@ -64,7 +66,7 @@ The study focuses on Rwanda's Eastern and Southern Provinces, using environmenta
 | Temporal Resolution | 16-day composites |
 | Research Domain | Remote Sensing, Climate Analytics, Agricultural Drought Monitoring |
 | Research Level | Independent Student Research |
-| Current Version | `v0.2.0` |
+| Current Version | `v0.3.0` |
 | Intended Publication | Rwanda Journal of Agricultural Sciences or a relevant University of Rwanda agriculture journal |
 
 ---
@@ -199,13 +201,13 @@ The repository provides an end-to-end research workflow covering environmental d
 
 ### Analytical Pipeline
 
-- Environmental time-series loading and preprocessing.
-- Standardized anomaly calculation.
-- ADEWI and CADI construction.
-- Drought classification and signal detection.
-- Lead-time analysis and event matching.
-- Data-quality checks and summary statistics.
-- Sensitivity analysis.
+- Environmental time-series loading, schema validation, and SHA-256 DAG caching.
+- Standardized anomaly calculation, VCI/TCI/VHI, and multi-scalar SPEI & climatic water balance.
+- ADEWI and CADI construction with optional PCA and Shannon Entropy dynamic weighting.
+- Yevjevich run-theory drought event extraction, classification, and signal detection.
+- Lead-time analysis, event matching, Mean Detection Delay (MDD), and False Discovery Rate (FDR).
+- Machine learning early-warning classification (RandomForest / GradientBoosting), AR(p) / Holt forecasting, and ROC-AUC / Precision-Recall evaluation.
+- Data-quality checks, summary statistics, and sensitivity analysis.
 
 ### Research Outputs
 
@@ -227,10 +229,12 @@ The repository provides an end-to-end research workflow covering environmental d
 
 ### Research Tools
 
-- Python-based analytical pipeline.
-- Google Earth Engine data extraction scripts.
+- Multi-command Python CLI (`adewi run`, `eval`, `forecast`, `serve`, `info`).
+- FastAPI REST microservice (`app/api.py`) and Docker / Docker Compose deployment.
+- Rwanda 30-district geospatial metadata and GeoJSON boundary generation (`adewi.geography`).
+- CHIRPS, STAC, and Google Earth Engine data extraction connectors and scripts.
 - Jupyter notebooks for inspecting individual analysis stages.
-- Configurable research parameters.
+- Configurable research parameters (`config/config.yaml`) and automated LaTeX/Markdown reporting.
 
 ---
 
@@ -316,6 +320,22 @@ python -m adewi
 
 The pipeline processes available environmental time-series data, calculates the drought indices, performs the configured analysis, and generates the corresponding outputs.
 
+### CLI Subcommands
+
+| Command | Description |
+|---|---|
+| `adewi run [--config PATH]` | Execute the complete analysis pipeline. |
+| `adewi eval [--config PATH]` | Evaluate lead-time dynamics and diagnostic metrics. |
+| `adewi forecast [--steps N]` | Generate `N`-step (default `3`) forward drought anomaly projections. |
+| `adewi serve [--host HOST] [--port PORT]` | Launch the FastAPI REST microservice (default `127.0.0.1:8000`). |
+| `adewi info` | Display system version and study focus. |
+
+### Running Tests
+
+```bash
+pytest tests/ -v
+```
+
 ---
 
 ## Interactive Dashboard
@@ -334,9 +354,9 @@ streamlit run app/streamlit_app.py
 |---|---|
 | **Time Series** | Explore multi-variable anomaly trajectories and yearly summaries. |
 | **Lead-Time Analysis** | Examine detected events, seasonal lead-time distributions, and false-alarm statistics. |
-| **Drought Map & Explorer** | Explore district-centroid geographic maps, temporal severity strips, and provincial comparisons. |
-| **Sensitivity Analysis** | Adjust index weights, inspect normalization feedback, and compare alternative scenarios. |
-| **Data Export** | Download filtered datasets and detected events as CSV files. |
+| **Drought Map & Explorer** | Explore Rwanda's 30-district agro-ecological metadata, geographic maps, temporal severity strips, and provincial comparisons. |
+| **Sensitivity Analysis** | Adjust index weights, run interactive "What-If" climate scenario simulations, and compare alternative scenarios. |
+| **Data Export** | Download filtered datasets, detected events, GeoJSON boundaries, and research data packages. |
 
 ---
 
@@ -350,6 +370,43 @@ After successfully executing the pipeline, generated files are organized into th
 | `results/tables/` | Summary statistics, lead-time events, quality checks, and Excel outputs. |
 | `data/processed/adewi_index_timeseries.csv` | Processed time series containing calculated indices. |
 | `results/run_report.json` | Machine-readable summary of the execution and generated outputs. |
+
+---
+
+## REST API & Docker Deployment
+
+The repository includes a FastAPI microservice (`app/api.py`) for programmatic drought status queries and scenario simulations.
+
+Start the API locally:
+
+```bash
+adewi serve --host 127.0.0.1 --port 8000
+```
+
+Available endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Service health check and version metadata. |
+| `GET` | `/api/v1/provinces` | List supported Rwandan provinces. |
+| `GET` | `/api/v1/districts` | List Rwanda's 30 districts (supports `?province=` filter). |
+| `GET` | `/api/v1/geojson` | Retrieve GeoJSON boundaries for all 30 districts. |
+| `GET` | `/api/v1/status/{province}` | Return latest estimated drought status for a province. |
+| `POST` | `/api/v1/simulate` | Simulate ADEWI score and alert level from anomaly inputs. |
+
+### Docker Compose
+
+Run both the Streamlit dashboard (`:8501`) and FastAPI service (`:8000`) together:
+
+```bash
+docker compose up --build
+```
+
+---
+
+## System Architecture
+
+See [docs/architecture.md](docs/architecture.md) for the full 5-layer system diagram (Ingestion, Processing & QC, Analytics & Indices, Predictive & Diagnostic Modeling, and Serving) and module reference table.
 
 ---
 
