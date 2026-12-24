@@ -433,9 +433,11 @@ The configuration file controls study settings, index weights, drought classific
 |---|---|---|---|
 | `study` | `temporal_resolution` | `16D` | Temporal step aligned with MODIS composites. |
 | `weights.adewi` | `rainfall / soil_moisture / lst` | `0.40 / 0.35 / 0.25` | Relative component weights for ADEWI. |
-| `weights.cadi` | `ndvi / evi / rainfall / ...` | `0.30 / 0.15 / 0.30 / ...` | Component weights for CADI. |
+| `weights.cadi` | `ndvi / evi / rainfall / soil_moisture / lst` | `0.30 / 0.15 / 0.30 / 0.20 / 0.20` | Component weights for CADI. |
 | `drought.classes` | `Mild / Moderate / Severe / Extreme` | `-0.5 / -1.0 / -1.5 / -2.0` | Drought severity classification thresholds. |
 | `drought` | `adewi_event_threshold` | `-1.0` | Threshold defining an ADEWI event. |
+| `drought` | `ndvi_event_threshold` | `-1.0` | Threshold defining a vegetation (NDVI) drought event. |
+| `drought` | `min_event_steps / max_gap_steps` | `2 / 1` | Minimum consecutive 16-day steps and maximum allowed gap for event extraction. |
 | `synthetic` | `enabled / seed` | `true / 42` | Controls synthetic data generation when raw CSV data is absent. |
 
 ---
