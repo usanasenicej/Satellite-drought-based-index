@@ -376,6 +376,7 @@ After successfully executing the pipeline, generated files are organized into th
 |---|---|
 | `results/figures/` | Generated time-series, lead-time, mapping, and validation figures (300 DPI PNG). |
 | `results/tables/` | Summary statistics, lead-time events, quality checks, and Excel outputs. |
+| `results/maps/` | Spatial drought maps and geospatial visual outputs. |
 | `data/processed/adewi_index_timeseries.csv` | Processed time series containing calculated indices. |
 | `results/run_report.json` | Machine-readable summary of the execution and generated outputs. |
 
