@@ -26,6 +26,7 @@
 - [Jupyter Notebooks](#jupyter-notebooks)
 - [Research Status and Limitations](#research-status-and-limitations)
 - [Reproducibility and Integrity](#reproducibility-and-integrity)
+- [Contributing and License](#contributing-and-license)
 
 ---
 
@@ -510,5 +511,13 @@ For every reported result, preserve:
 - Index coefficients and configuration parameters.
 - Drought classification thresholds.
 - Analysis outputs and execution reports.
+
+---
+
+## Contributing and License
+
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, coding conventions, and testing guidelines.
+- See [CHANGELOG.md](CHANGELOG.md) for release history and notable changes.
+- Released under the [MIT License](LICENSE).
 
 
