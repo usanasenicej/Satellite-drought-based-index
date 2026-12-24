@@ -444,9 +444,9 @@ The configuration file controls study settings, index weights, drought classific
 
 ## Obtaining Observational Data
 
-The project includes Google Earth Engine scripts for obtaining environmental time-series data.
+The project includes scripts for obtaining environmental time-series data from Google Earth Engine, CHIRPS, and Digital Earth Africa:
 
-1. Set up a [Google Earth Engine](https://earthengine.google.com/) account.
+1. Set up a [Google Earth Engine](https://earthengine.google.com/) account (or use `scripts/fetch_chirps.py` / `scripts/deafrica_sandbox_extract.py` for CHIRPS and DE Africa data).
 2. Run `scripts/gee_export_code_editor.js` in the Earth Engine Code Editor, or use `scripts/gee_export_timeseries.py`.
 3. Save the exported CSV to:
 
