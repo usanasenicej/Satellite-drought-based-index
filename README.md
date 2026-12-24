@@ -278,6 +278,12 @@ python -m pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
+For geospatial and Google Earth Engine workflows (`xarray`, `rioxarray`, `geopandas`, `rasterio`, `earthengine-api`), also install the optional `geo` extras:
+
+```bash
+pip install -e ".[geo]"
+```
+
 Alternatively:
 
 ```bash
