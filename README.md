@@ -67,6 +67,8 @@ The study focuses on Rwanda's Eastern and Southern Provinces, using environmenta
 | Research Domain | Remote Sensing, Climate Analytics, Agricultural Drought Monitoring |
 | Research Level | Independent Student Research |
 | Current Version | `v0.3.0` |
+| Python Requirement | `>= 3.10` |
+| License | MIT |
 | Intended Publication | Rwanda Journal of Agricultural Sciences or a relevant University of Rwanda agriculture journal |
 
 ---
